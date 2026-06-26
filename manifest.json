@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "SnipPip - Picture-in-Picture Anywhere",
+  "version": "1.5",
+  "description": "Transform any web element or background video into a Picture-in-Picture window instantly.",
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SnipPip",
+    "default_icon": "162.png"
+  },
+  "icons": {
+    "16": "162.png",
+    "48": "482.png",
+    "128": "1282.png"
+  },
+  "commands": {
+    "toggle-snip-mode": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "MacCtrl+Shift+S"
+      },
+      "description": "Trigger SnipPip Mode"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
